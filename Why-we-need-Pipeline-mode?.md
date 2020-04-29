@@ -28,7 +28,7 @@ Pipeline mode is my thought to optimize this problem seems not worth mentioning.
 
 Pretty cool, ha!
 
-How to realize, please check my tech design brief wiki:
-(WIP)
+How to realize, please check my [tech design brief wiki](https://github.com/yuchting/trojan/wiki/How-to-realize-pipeline-mode-(long-live-connection)).
+
 
 
