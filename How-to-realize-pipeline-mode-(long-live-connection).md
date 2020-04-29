@@ -40,10 +40,13 @@ A: Of course not, you can set it in trojan config:
 }
 ```
 
+***
+
 Q: How to distinguish different session? And diferent trojan client?
 
 A: I create a session id (uint16_t), starts from 0, when it's greater than max of uint16_t, it will start from 0 again. Every query from client session would allocate a unique id, and the id is increased by itself. So here's a secret, if a number of connections your proxy trojan client keeps is greater than 64K at same time, trojan system would be crashed. You can review the constructor of Session.
 
+***
 
 Q: How to avoid that high bandwidth client floods remote-ends with low bandwidth? Does it decrease bandwidth?
 
@@ -61,6 +64,7 @@ And before sending data, query client must be wait for ACK message from trojan s
 
 Of course, every single message will attach more 3-7 bytes header, might slow down your bandwidth a tiny tiny bit.
 
+***
 
 Q: How to test this mode? 
 
