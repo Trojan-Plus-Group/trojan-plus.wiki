@@ -49,13 +49,15 @@ Q: How to avoid that high bandwidth client floods remote-ends with low bandwidth
 
 A: As I designed, header of pipeline request (protocol) has a 3-7 bytes length, and each data of TCP must send a extra ACK message to limit flooding problem. 
 ```
-    /*
-        |-------------------|-----------------------|---------------------|-----------------------|
-        | 1 byte as command | 2 bytes as session id | <2 bytes as length> | <trojan request data> |
-        |-------------------|-----------------------|---------------------|-----------------------|
-    */
+/*
+|-------------------|-----------------------|---------------------|-----------------------|
+| 1 byte as command | 2 bytes as session id | <2 bytes as length> | <trojan request data> |
+|-------------------|-----------------------|---------------------|-----------------------|
+*/
 ```
-You can review code PipelineRequest class for the detail, before sending data, query client must be wait for ACK message from trojan server, otherwise, trojan client has to cache many of message and increase usage of system memory, up to 100MB when I test via speedtest.net.
+You can review code PipelineRequest class for the detail, this protocol is above trojan original protocol.
+
+And before sending data, query client must be wait for ACK message from trojan server, otherwise, trojan client has to cache many of message and increase usage of system memory, up to 100MB when I test via speedtest.net.
 
 Of course, every single message will attach more 3-7 bytes header, might slow down your bandwidth a tiny tiny bit.
 
