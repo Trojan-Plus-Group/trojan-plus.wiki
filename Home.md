@@ -1,6 +1,6 @@
 _I will optimize trojan if I have time._
 
-## Big Features
+## Big Features (Roadmap)
 * [Why we need Pipeline mode?](https://github.com/yuchting/trojan/wiki/Why-we-need-Pipeline-mode%3F)
 * [How to realize pipeline mode (long live connection)](https://github.com/yuchting/trojan/wiki/How-to-realize-pipeline-mode-(long-live-connection))
 * Why we need load balance mode? And why we need to realize it inner software instead of system multi-process? (In idea)
