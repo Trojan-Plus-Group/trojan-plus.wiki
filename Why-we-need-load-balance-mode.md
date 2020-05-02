@@ -1,4 +1,4 @@
-The simplest answer of this title question is **it's hard to get good network quality just in ONE host(IP)**.
+The simplest answer of this title question is **it's hard to get good bandwidth just in ONE host(IP)**.
 
 After resolving The former [high latency problem](https://github.com/yuchting/trojan/wiki/Why-we-need-Pipeline-mode%3F) , now I need to resolve this bandwidth problem.
 
