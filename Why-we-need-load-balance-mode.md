@@ -28,7 +28,7 @@ then I start a load balance, my bandwidth:
 
 ![](https://raw.githubusercontent.com/wiki/yuchting/trojan/14b69a0df6581b1ff2ef5d319f5db901.png)
 
-iftop shows:
+iftop shows two of IP is used for transferring:
 
 ![](https://raw.githubusercontent.com/wiki/yuchting/trojan/315a864fd78be39bc58df6a3eb4cea42.png)
 
