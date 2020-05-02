@@ -59,7 +59,7 @@ If you have many server hosts as trojan servers, you need to select them in near
 
 ![](https://docs.google.com/drawings/d/e/2PACX-1vSot3H9mQ0V0VWcPnhPA8re2ftEnHt3jwCMzeZ2Kow8Dda8fmb6g4ez2D-Wj3cw8gqzOumv--cNv0Am/pub?w=960&h=720)
 
-Please DO NOT use this kind of host now:
+Please DO NOT select server host in different locations:
 
 ![](https://docs.google.com/drawings/d/e/2PACX-1vSPEvqbH1KGGgHORTBLZQCGJmDUl5UNyrcpeGEEeLUgrr5kpIBdf__aBa0T4C2UI0PkrU1pDDZoqrBd/pub?w=960&h=720)
 
