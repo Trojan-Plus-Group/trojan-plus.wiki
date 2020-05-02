@@ -63,5 +63,6 @@ Please DO NOT select server host in different locations:
 
 ![](https://docs.google.com/drawings/d/e/2PACX-1vSPEvqbH1KGGgHORTBLZQCGJmDUl5UNyrcpeGEEeLUgrr5kpIBdf__aBa0T4C2UI0PkrU1pDDZoqrBd/pub?w=960&h=720)
 
+Why I don't suggest you use hosts in different locations? Because of DNS, if you send a DNS query to proxy host in Singapore, some CDN network such as Cloudflare will return a IP that closed to your proxy host, yes, near from Singapore, and if you connect this IP address via the hosts where in Los Angeles, the terrible situation will happen.
 
-
+You will got a high latency network. Of course I can use stronger load balance algorithm to dispatch connections and don't let that situation happen, but it's too complex to have time for me to develop.
