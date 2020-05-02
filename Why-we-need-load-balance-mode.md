@@ -1,6 +1,6 @@
 The simplest answer of this title question is **it's hard to get good network quality just in ONE host(IP)**.
 
-About The former [high latency problem](https://github.com/yuchting/trojan/wiki/Why-we-need-Pipeline-mode%3F) , I resolved, now I need to resolve this bandwidth problem.
+After resolving The former [high latency problem](https://github.com/yuchting/trojan/wiki/Why-we-need-Pipeline-mode%3F) , now I need to resolve this bandwidth problem.
 
 As we know if you have a lot of money you can buy a high bandwidth network road from your ISP, but it's too expensive, cannot afford for personal, so that as a personal, you just buy a single small bandwidth from a VPS service provider, in order to guarantee service quality of all their users, most VPS providers need to limit the single IP bandwidth.
 
