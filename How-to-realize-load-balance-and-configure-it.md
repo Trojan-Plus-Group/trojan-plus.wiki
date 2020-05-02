@@ -53,7 +53,7 @@ I just realized the simplest balance strategy, sequence polling, if you has 10 p
 
 That's to say, I haven't used complex algorithm to optimize load balance, in a sophisticated load balance system, it will consider point's availability, latency, bandwidth to selection best host for clients, might be, someone will continue this work.
 
-### selecting server hosts
+### select server hosts
 
 If you have many server hosts as trojan servers, you need to select them in near location, they may show different trace route information from your client location:
 
