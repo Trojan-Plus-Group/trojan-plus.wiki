@@ -4,7 +4,7 @@ _I will optimize trojan if I have time._
 * [Why we need Pipeline mode?](https://github.com/yuchting/trojan/wiki/Why-we-need-Pipeline-mode%3F)
 * [How to realize pipeline mode (long live connection)](https://github.com/yuchting/trojan/wiki/How-to-realize-pipeline-mode-(long-live-connection))
 * [Why we need load balance mode?](https://github.com/yuchting/trojan/wiki/Why-we-need-load-balance-mode) And why we need to realize it inner software instead of system multi-process? 
-* How to realize new load balance mode? (WIP)
+* [How to realize new load balance mode?](https://github.com/yuchting/trojan/wiki/How-to-realize-load-balance-and-configure-it) (WIP)
 * Can we proxy ICMP message? To transfer ping? (Id idea)
 
 ## Some Optimizations
