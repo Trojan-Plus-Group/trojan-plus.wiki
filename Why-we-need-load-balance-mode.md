@@ -34,5 +34,4 @@ iftop shows two of IP is used for transferring:
 
 the bandwidth is near 400mbps, cool!
 
-Let me show you how it realized and how config it:
-(WIP)
+Let me show you how it realized and how config it: [How to realize load balance and configure it](https://github.com/yuchting/trojan/wiki/How-to-realize-load-balance-and-configure-it)
