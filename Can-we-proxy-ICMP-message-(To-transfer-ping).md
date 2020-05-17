@@ -40,21 +40,21 @@ same as UDP, it's hard to proxy for **"nat" system itself** (known as software r
 
 After configure properly, you will use ping:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/fdbd3ae6e27b6de4d463b2e633e9c557.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//fdbd3ae6e27b6de4d463b2e633e9c557.png)
 
 and tracert in Windows:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/f346139f4404490fc39a461f8a2e4721.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//f346139f4404490fc39a461f8a2e4721.png)
 
 ### Problem
 
 After researching, most Linux distributions use UDP datagram with limited TTL/HOPSLIMIT to trigger traceroute instead of simple ICMP message, but trojan origin protocol haven't transfer the TTL/HOPSLIMIT to server and send out, so it will be invalid in via Linux's traceroute:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/3582f8c680f9cc2c3c99313bb5cc869c.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//3582f8c680f9cc2c3c99313bb5cc869c.png)
 
 to fix this problem, I must change the trojan origin protocol, but,** as a contributor not owner, I must negotiate with owners.** The good news is [MTR](https://github.com/traviscross/mtr)/[WINMTR](https://sourceforge.net/projects/winmtr/) will be support:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/26b80444f99716e46c33fb2d7da78c82.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//26b80444f99716e46c33fb2d7da78c82.png)
 
 
 

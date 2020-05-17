@@ -1,10 +1,10 @@
 The simplest answer of this title question is **it's hard to get good bandwidth just in ONE host(IP)**.
 
-After resolving The former [high latency problem](https://github.com/yuchting/trojan/wiki/Why-we-need-Pipeline-mode%3F) , now I need to resolve this bandwidth problem.
+After resolving The former [high latency problem](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-Pipeline-mode%3F) , now I need to resolve this bandwidth problem.
 
 As we know if you have a lot of money you can buy a high bandwidth network road from your ISP, but it's too expensive, cannot afford for personal, so that as a personal, you just buy a single small bandwidth from a VPS service provider, in order to guarantee service quality of all their users, most VPS providers need to limit the single IP bandwidth.
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/snipaste20200502_102127.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//snipaste20200502_102127.png)
 
 ### How can we use many hosts to merge their bandwidth?
 
@@ -16,22 +16,22 @@ I use 2 of VPS to test, let me call them "_vpn_" and "_vpn1_", one of their is l
 
 Before I use new load balance feature, my bandwidth shows as following:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/4ebad5f9fb4595ae2a74fbe57e31e234.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//4ebad5f9fb4595ae2a74fbe57e31e234.png)
 
 iftop shows the progress when speedtest.net is testing:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/a3a447ca0f9058786a823be344ce5229.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//a3a447ca0f9058786a823be344ce5229.png)
 
 you can see one of IP is up to 160mbps+, the other one is not used.
 
 then I start a load balance, my bandwidth:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/14b69a0df6581b1ff2ef5d319f5db901.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//14b69a0df6581b1ff2ef5d319f5db901.png)
 
 iftop shows two of IP is used for transferring:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/315a864fd78be39bc58df6a3eb4cea42.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//315a864fd78be39bc58df6a3eb4cea42.png)
 
 the bandwidth is near 400mbps, cool!
 
-Let me show you how it realized and how config it: [How to realize load balance and configure it](https://github.com/yuchting/trojan/wiki/How-to-realize-load-balance-and-configure-it)
+Let me show you how it realized and how config it: [How to realize load balance and configure it](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-load-balance-and-configure-it)

@@ -1,6 +1,6 @@
 ## Abstract
 
-Load balance can enhance more in bandwidth that we should in [this wiki](https://github.com/yuchting/trojan/wiki/Why-we-need-load-balance-mode), now we just look how to realize it and how it works.
+Load balance can enhance more in bandwidth that we should in [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-load-balance-mode), now we just look how to realize it and how it works.
 
 Actually we already have a old way to get load balance by reuse-port feature of socket, different processes can bind same port in linux-like system, if you run two trojan processes in same port with reuse-port config as nat/socks mode, the kernel of system will dispatch connections from client **randomly**, if you these two trojans connect different server, you should got simplest bandwidth load-balance.
 
@@ -27,7 +27,7 @@ so, if software own has a exact way to dispatch connections, load-balance effect
 
 ![Google Draw Image](https://docs.google.com/drawings/d/e/2PACX-1vSDkL954eWJY_-KroJPjLXLHKjlAeShqvBGqZhrSXwnSv3LXASB8YGpvlHWoDcyS43FLS4e3wLOy9bI/pub?w=1443&h=759)
 
-Looking from above graph, this load balance feature need to be supported by [new pipeline mode](https://github.com/yuchting/trojan/wiki/How-to-realize-pipeline-mode-(long-live-connection)), so you need enable pipeline mode and add other configs path:
+Looking from above graph, this load balance feature need to be supported by [new pipeline mode](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-pipeline-mode-(long-live-connection)), so you need enable pipeline mode and add other configs path:
 
 ```
 trojan_config.json

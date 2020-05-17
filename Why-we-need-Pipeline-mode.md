@@ -4,11 +4,11 @@ Trojan want to visit its server, it has to establish a TCP connect + TLS handsha
 
 I test simplest a single UDP query, dig DNS in linux:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/e3a0f00f68bc39b82499c5837c24ae0f.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//e3a0f00f68bc39b82499c5837c24ae0f.png)
 
 or via a TCP DNS:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/367f0cbdaa816f5525b81ca85f65af4b.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//367f0cbdaa816f5525b81ca85f65af4b.png)
 
 of course my proxy server pings is about 180ms, so near 350ms was used for TCP and TLS establishing.
 
@@ -18,17 +18,17 @@ As I know, most Google Android apps, such as Play Store, Youtube, Photos, would 
 
 Pipeline mode is my thought to optimize this problem seems not worth mentioning. After using pipeline, **the latency will be reduced from 500ms to 190ms**, close to ping value:
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/fb2e7b78ed7095fef90d0f8b7bac8e95.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//fb2e7b78ed7095fef90d0f8b7bac8e95.png)
 
 **It's faster than ss (pure encryption TCP) !!**
 
-![](https://raw.githubusercontent.com/wiki/yuchting/trojan/0602d4bf6c5ff3dab7762db3bf9276e0.png)
+![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//0602d4bf6c5ff3dab7762db3bf9276e0.png)
 
 (above image is ss udp query)
 
 Pretty cool, ha!
 
-How to realize, please check my [tech design brief wiki](https://github.com/yuchting/trojan/wiki/How-to-realize-pipeline-mode-(long-live-connection)).
+How to realize, please check my [tech design brief wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-pipeline-mode-(long-live-connection)).
 
 
 
