@@ -5,7 +5,7 @@ _I will optimize trojan if I have time._
 * [How to realize pipeline mode (long live connection)](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-pipeline-mode-(long-live-connection))
 * [Why we need load balance mode?](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-load-balance-mode) 
 * [How to realize new load balance mode? And why we need to realize it inner software instead of system multi-process?](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-load-balance-and-configure-it) 
-* [Can we proxy ICMP message? To transfer ping? ](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Can-we-proxy-ICMP-message%3F-(To-transfer-ping))
+* [Can we proxy ICMP message? To transfer ping? ](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Can-we-proxy-ICMP-message-(To-transfer-ping))
 
 ## Some Optimizations
 
