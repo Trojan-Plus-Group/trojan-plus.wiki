@@ -6,7 +6,7 @@ This is a low-level feature for trojan proxy service users, most common users ne
 
 ### Configure
 
-All codes are shown in [icmpd.cpp](https://github.com/yuchting/trojan/blob/dev/src/core/icmpd.cpp), you can read them if you have interest. You can enable this feature but config, both in client and server:
+All codes are shown in [icmpd.cpp](https://github.com/Trojan-Plus-Group/trojan-plus/blob/dev/src/core/icmpd.cpp), you can read them if you have interest. You can enable this feature but config, both in client and server:
 
 ```
 {
