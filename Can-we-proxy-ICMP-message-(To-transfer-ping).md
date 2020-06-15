@@ -52,7 +52,7 @@ After researching, most Linux distributions use UDP datagram with limited TTL/HO
 
 ![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//3582f8c680f9cc2c3c99313bb5cc869c.png)
 
-to fix this problem, I must change the trojan origin protocol, but,** as a contributor not owner, I must negotiate with owners.** The good news is [MTR](https://github.com/traviscross/mtr)/[WINMTR](https://sourceforge.net/projects/winmtr/) will be support:
+to fix this problem, I must change the trojan origin protocol, it might not be well, the good news is [MTR](https://github.com/traviscross/mtr)/[WINMTR](https://sourceforge.net/projects/winmtr/) will be support:
 
 ![](https://raw.githubusercontent.com/wiki/Trojan-Plus-Group/trojan-plus//26b80444f99716e46c33fb2d7da78c82.png)
 
