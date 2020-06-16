@@ -59,7 +59,7 @@ This is a new config named **"connect_time_out"** in order to avoid be stuck whe
 
 ### Experimental Configs
 
-Most of trojan plus' features are in here:
+All trojan plus' features are in here:
 
 ```json
 {
