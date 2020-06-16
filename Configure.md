@@ -82,7 +82,7 @@ Most of trojan plus' features are in here:
 
 Pipeline mode is long live connection mode, [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-Pipeline-mode) is detail document to explain why/how it works. Let me explain for you one by one.
 
-* **pipeline_num**: number of long live connections, if it's set into 0, the pipeline mode will be disabled. If you want to enable pipeline mode, you need set this config var greater than 0 both in client-end and server-end, but server won't decide pipeline connecting count, just a switch. The higher number will bring more stability of connections, but it will consume more unecessary system resource, the classic value we recommind is 10-50.
+* **pipeline_num**: number of long live connections, if it's set into 0, the pipeline mode will be disabled. If you want to enable pipeline mode, you need set this config var greater than 0 both in client-end and server-end, but server won't decide pipeline connecting count, just a switch. The higher number will bring more stability of connections, but it will consume more unecessary system resource, the classic value we recommend is 10-50.
 
 * **pipeline_ack_window**: number of pipeline message packet that client-end or server-end can send without other-end confirm. Default value is 200, both effect in client-end and server-end. It's hard to explain for detail, but **please DO follow the guide** below by the ping value between client-end and server-end:
   - < 10 ms: set it 3-10,
@@ -91,6 +91,6 @@ Pipeline mode is long live connection mode, [this wiki](https://github.com/Troja
   - \> 150 ms: set it 200-300 <br/><br/>
 if you set it greater than it needs, it will consume unnecessary RAM, and got fake high bandwith testing; if you set it smaller than it needs, you can't get enough bandwith.
 
-* **pipeline_loadbalance_configs**: list of config for loadbalance, this config var will enable a big feature of trojan plus, **highly recommind** you read [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-load-balance-and-configure-it) to know how to set the balance node. This var is only effect in client-end.
+* **pipeline_loadbalance_configs**: list of config for loadbalance, this config var will enable a big feature of trojan plus, **highly recommend** you read [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-load-balance-and-configure-it) to know how to set the balance node. This var is only effect in client-end.
 
 * **pipeline_proxy_icmp**: enable icmp proxy. Trojan plus can help you proxy icmp(ping and traceroute) message for you, effect both in client-end and server-end, [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Can-we-proxy-ICMP-message-(To-transfer-ping)) will explain for more detail. Because some applications or games use ping message to get netework connecting quality, if proxy software cannot transfer this kind of IP packet, these app/game will lost some features or cannot run properly. 
