@@ -5,7 +5,9 @@
 
 ## Introduction
 
-Most configs are derived from original trojan project, you can find them in [original trojan website](https://trojan-gfw.github.io/trojan/config). This document just list the experimental new config options.
+Most configs are derived from original trojan project, you can find them in [original trojan website](https://trojan-gfw.github.io/trojan/config). If you just change binary to trojan plus, your old config file is compatiable for trojan plus. 
+
+This document just list the experimental new config options.
 
 ### NAT config
 
