@@ -15,6 +15,12 @@
   - [XCode latest version](#xcode-latest-version)
   - [boost openssl cmake](#boost-openssl-cmake)
   - [trojan plus](#trojan-plus-2)
+- [Troubleshooting](#troubleshooting)
+  - [Don't enable mysql compiling if you don't really need.](#dont-enable-mysql-compiling-if-you-dont-really-need)
+  - [Set explicit include/libraries paths for cmake](#set-explicit-includelibraries-paths-for-cmake)
+    - [Openssl paths](#openssl-paths)
+    - [Boost paths](#boost-paths)
+    - [libmysqlclient paths](#libmysqlclient-paths)
 
 ## Linux
 
@@ -176,3 +182,76 @@ cmake -DBoost_USE_STATIC_LIBS=ON -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl@1.
 make
 strip -SXTx trojan
 ```
+
+If you want to compile with mysqlclient, please cmake:
+```shell
+cmake -DBoost_USE_STATIC_LIBS=ON -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl@1.1/include -DOPENSSL_CRYPTO_LIBRARY=/usr/local/opt/openssl@1.1/lib/libcrypto.a -DOPENSSL_SSL_LIBRARY=/usr/local/opt/openssl@1.1/lib/libssl.a -DENABLE_MYSQL=ON -DMYSQL_INCLUDE_DIR=/usr/local/include/mariadb -DMYSQL_LIBRARY=/usr/local/lib/mariadb/libmysqlclient.a -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13 ..
+```
+
+## Troubleshooting
+
+### Don't enable mysql compiling if you don't really need.
+You can use -DENABLE_MYSQL=OFF to disable compile with mysqlclient, if want to add please set include/libs dir for cmake.
+
+### Set explicit include/libraries paths for cmake
+If you meet some link error such as:
+
+```shell
+CMakeFiles/trojan.dir/src/core/config.cpp.o: In function Config::prepare_ssl_context(boost::a sio::ssl::context&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<ch ar> >&)': config.cpp:(.text+0xb97): undefined reference to SSL_CTX_set_keylog_callback'
+config.cpp:(.text+0xc4b): undefined reference to `SSL_CTX_set_ciphersuites'
+collect2: error: ld returned 1 exit status
+```
+
+These **"ld returned 1 exit status error"** tell you some symbols cannot be found (undefined reference), please set a explicit path for it. These paths might not be same in each different system.
+
+Above error information said, some SSL symbols cannot be found, so you need to add a path for openssl.
+
+Inlucde dir path means directories contains a lot of *.h files, libraries path means a directories contains some *.a, *.so files, these folders can be found when you compile and install openssl/boost/libmysqlclient.
+
+#### Openssl paths
+
+* Windows:
+  ```
+  -DOPENSSL_ROOT_DIR='D:/OpenSSL-Win64'
+  ```
+
+* Linux:
+  ```shell
+  -DOPENSSL_ROOT_DIR=/usr/local/include/openssl 
+  -DOPENSSL_LIBRARIES=/usr/local/include/openssl/lib
+  ```
+
+* MacOS:
+
+  ```shell
+  -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl@1.1/include 
+  -DOPENSSL_CRYPTO_LIBRARY=/usr/local/opt/openssl@1.1/lib/libcrypto.a 
+  -DOPENSSL_SSL_LIBRARY=/usr/local/opt/openssl@1.1/lib/libssl.a
+  ```
+
+#### Boost paths
+
+* Windows: 
+  ```
+  -DBoost_INCLUDE_DIR="E:/boost_1_73_0"
+  ```
+
+* Linux/MacOS:
+  ```shell
+  -DBoost_INCLUDE_DIR=/usr/local/include/ 
+  -DBoost_LIBRARIES=/usr/local/include/boost/lib
+  ```
+
+#### libmysqlclient paths
+
+* Windows:
+  ```
+  <Cannot be supported>
+  ```
+
+* Linux/MacOS:
+  ```shell
+  -DMYSQL_INCLUDE_DIR=/usr/local/include/mariadb 
+  -DMYSQL_LIBRARY=/usr/local/lib/mariadb/libmysqlclient.a
+  ```
+
