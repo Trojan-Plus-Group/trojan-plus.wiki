@@ -32,7 +32,7 @@ Here're some new configs below:
 
  * **udp_forward_socket_buf**: low-level system's socket buf for main receiving UDP socket, it just is effective in client-end in forward and nat type. *The default value is 64K * 20.* The main UDP socket just is created once when trojan plus runing, we just hope it receive message packet as possible as it can.
  
- * **udp_socket_buf**: low-level system's socket buf for all udp socket except main sockets created. *The default it -1* that means socket's SO_RCVBUF/SO_SNDBUF will not be set, they are both 64K bytes in most OS kernals when a udp socket created. 
+ * **udp_socket_buf**: low-level system's socket buf for all udp socket except main sockets created. *The default it -1* that means socket's SO_RCVBUF/SO_SNDBUF will not be set, they are both 64K bytes in most OS kernals when a udp socket created. Some systems like MacOS cannot approve user application set it over 5MB.
  
  * **udp_recv_buf**: trojan plus application receiving buf, this buf will be used to receive data from system kernel, *the default size is 8192*. In most common cases, it's enough, but if you has a very special purposes and need to send a udp packet that size is over 8192, trojan will drop that udp packet, so you need set it greater.
 
