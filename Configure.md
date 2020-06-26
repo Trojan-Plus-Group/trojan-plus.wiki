@@ -36,7 +36,7 @@ Here're some new configs below:
  
  * **udp_recv_buf**: trojan plus application receiving buf, this buf will be used to receive data from system kernel, *the default size is 8192*. In most common cases, it's enough, but if you has a very special purposes and need to send a udp packet that size is over 8192, trojan will drop that udp packet, so you need set it greater.
 
-If you don't know what thay really are, please don't configure them, leave them as default, because if you set them a large value, system RAM will be consumed very quickly when a lot of UDP connectings come.
+If you don't know what thay really are, **please don't configure them**, leave them as default, because if you set them a large value, system RAM will be consumed very quickly when a lot of UDP connectings come.
 
 ### TCP timeout
 
@@ -84,15 +84,18 @@ All trojan plus' features are in here:
 
 Pipeline mode is long live connection mode, [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-Pipeline-mode) is detail document to explain why/how it works. Let me explain for you one by one.
 
-* **pipeline_num**: number of long live connections, if it's set into 0, the pipeline mode will be disabled. If you want to enable pipeline mode, you need set this config var greater than 0 both in client-end and server-end, but server won't decide pipeline connecting count, just a switch. The higher number will bring more stability of connections, but it will consume more unecessary system resource, the classic value we recommend is 10-50.
+* **pipeline_num**: number of long live connections, if it's set into 0, the pipeline mode will be disabled. If you want to enable pipeline mode, you need set this config var greater than 0 **both in client-end and server-end**, but server won't decide pipeline connecting count, just a switch. The higher number will bring more stability of connections, but it will consume more unecessary system resource, the classic value we recommend is 10-50.
 
-* **pipeline_ack_window**: number of pipeline message packet that client-end or server-end can send without other-end confirm. Default value is 200, both effect in client-end and server-end. It's hard to explain for detail, but **please DO follow the guide** below by the ping value between client-end and server-end:
+* **pipeline_ack_window**: number of pipeline message packet that client-end or server-end can send without other-end confirm. Default value is 200, **both effect in client-end and server-end**. It's hard to explain for detail, but **please DO follow the guide** below by the ping value between client-end and server-end:
   - < 10 ms: set it 3-10,
   - 10-50 ms: set it 10-100,
   - 50-150 ms: set it 100-200,
   - \> 150 ms: set it 200-300 <br/><br/>
 if you set it greater than it needs, it will consume unnecessary RAM, and got fake high bandwith testing; if you set it smaller than it needs, you can't get enough bandwith.
 
-* **pipeline_loadbalance_configs**: list of config for loadbalance, this config var will enable a big feature of trojan plus, **highly recommend** you read [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-load-balance-and-configure-it) to know how to set the balance node. This var is only effect in client-end.
+* **pipeline_loadbalance_configs**: list of config for loadbalance, this config var will enable a big feature of trojan plus, **highly recommend** you read [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-load-balance-and-configure-it) to know how to set the balance node. **This var is only effect in client-end**.
 
-* **pipeline_proxy_icmp**: enable icmp proxy. Trojan plus can help you proxy icmp(ping and traceroute) message for you, effect both in client-end and server-end, [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Can-we-proxy-ICMP-message-(To-transfer-ping)) will explain for more detail. Because some applications or games use ping message to get netework connecting quality, if proxy software cannot transfer this kind of IP packet, these app/game will lost some features or cannot run properly. 
+* **pipeline_proxy_icmp**: enable icmp proxy. Trojan plus can help you proxy icmp(ping and traceroute) message for you, effect **both in client-end and server-end**, [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Can-we-proxy-ICMP-message-(To-transfer-ping)) will explain for more detail. Because some applications or games use ping message to get netework connecting quality, if proxy software cannot transfer this kind of IP packet, these app/game will lost some features or cannot run properly. 
+
+
+Onece again, please set **pipeline_num, pipeline_ack_window, pipeline_proxy_icmp** same values both in client-end and server-end
