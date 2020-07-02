@@ -1,4 +1,4 @@
-The simple answer for the question of title, is **latency**.
+The simple answer for the question of title, is **latency**. 
 
 Trojan want to visit its server, it has to establish a TCP connect + TLS handshake, even though using fase_open or SSL reuse, it has higher latency than other proxy software. Follow is example:
 
@@ -26,7 +26,7 @@ Pipeline mode is my thought to optimize this problem seems not worth mentioning.
 
 (above image is ss udp query)
 
-Pretty cool, ha!
+Pretty cool, ha! Actually this 'pipeline' concept might be known as "multiplexing", many proxy connections try to use one single established TCP.
 
 How to realize, please check my [tech design brief wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-pipeline-mode-(long-live-connection)).
 
