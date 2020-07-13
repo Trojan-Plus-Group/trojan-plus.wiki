@@ -1,37 +1,26 @@
-_I will optimize trojan if I have time._
+**Trojan Plus is derived from Trojan, like ShadowsocksR is derived from Shadowsocks.**
 
-## Big Features (Roadmap)
-* [Why we need Pipeline mode?](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-Pipeline-mode)
-* [How to realize pipeline mode (long live connection)](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-pipeline-mode-(long-live-connection))
-* [Why we need load balance mode?](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-load-balance-mode) 
-* [How to realize new load balance mode? And why we need to realize it inner software instead of system multi-process?](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-load-balance-and-configure-it) 
-* [Can we proxy ICMP message? To transfer ping? ](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Can-we-proxy-ICMP-message%3F-(To-transfer-ping))
+You can get a compiling guide [here](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Compiling) and a configuring guide [here](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Configure).
 
-## Some Optimizations
+## Big Features
+* UDP supported for nat run type
+* Pipeline Mode
+  - [Why we need Pipeline mode?](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-Pipeline-mode)
+  - [How to realize pipeline mode (long live connection)](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-pipeline-mode-(long-live-connection))
+* LoadBalance
+  - [Why we need load balance mode?](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-load-balance-mode) 
+  - [How to realize new load balance mode? And why we need to realize it inner software instead of system multi-process?](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/How-to-realize-load-balance-and-configure-it) 
+* Proxy ICMP (ping, traceroute)
+  - [Can we proxy ICMP message? To transfer ping? ](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Can-we-proxy-ICMP-message-(To-transfer-ping))
 
-### Connecting timeout for TCP query. 
-ASIO cannot set timeout option for a TCP connect, actually, if you start a async connection to a non-exist address or remote port is not opened, it will be stuck forever, I found that in Windows, I didn't test it in linux, might be same. The [boost official document](https://www.boost.org/doc/libs/1_45_0/doc/html/boost_asio/example/timeouts/async_tcp_client.cpp) suggests use a timer to resolve.
+## Did Some Optimizations
 
-[#refactor connection of out socket as sub-func](https://github.com/yuchting/trojan/commit/46579a9b9de1b7e24f05c5f8d264c8fd41e633bd)
+Trojan Plus has been optimized from original Trojan, including better loging, avoiding copying and so on, these optimizations do not list here, if you change your proxy app from Trojan to Trojan Plus, you might get more effective in some cases.
 
+## Integratding Android Compiling
 
-### Avoid log string composing if disabled
-By original codes of trojan, log string composing haven't disabled, it must be concat before log level's judgement, so I add a macro.
+Original Trojan project hasn't given any guide to compile it into Android (or iOS) runtime library, but Trojan Plus did. In order to bring good enough running effective in mobile devices, Trojan Plus integrate some parts of [badvpn/tun2sock](https://github.com/Trojan-Plus-Group/badvpn)'s codes, it will transfer data all in user space instead of pass through kernel space, it needs a lot of works, why? All for the beleives: **effectives first**.
 
-[#log optimize log a little bit to avoid composing string](https://github.com/yuchting/trojan/commit/0da8dc6e29ea9c720d4ec272ec442872ba4e07c9)
+If you want to know how to compile Trojan Plus into Android library, please check [make_android.sh](https://github.com/Trojan-Plus-Group/trojan-plus/blob/master/make_android.sh) script and [Trojan Plus Android Libs project](https://github.com/Trojan-Plus-Group/trojan-plus-android-libs).
 
-### Add a macro to record where session was destroyed and why
-in the [src/core/log.h](https://github.com/yuchting/trojan/blob/dev/src/core/log.h) there are two macro:
-
-output_debug_info_ec <br/>
-output_debug_info <br/>
-
-ClientSession, ServerSession should use this macro before destroy.
-
-
-### UDP nat binding
-we should save the udp bind resource once rather than bind and send for many times.
-
-[#nat #udp optimize bind and send way](https://github.com/yuchting/trojan/commit/77e4995c52901dfc1b69e0c3574768200c90c086)
-
-
+Later, Trojan Plus Group will publish a Android app, of course open source.

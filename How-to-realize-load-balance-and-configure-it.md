@@ -45,7 +45,7 @@ trojan_config.json
 }
 ```
 
-the other configs must be run individually, it uses other different ssl config with main config. 
+the other configs must be run individually, it uses other different ssl config with main config. But the password will be same with main config, so balance servers **must have same password** for visit.
 
 ## Limitation
 
