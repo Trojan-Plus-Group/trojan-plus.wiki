@@ -1,5 +1,6 @@
 - [Introduction](#introduction)
   - [NAT config](#nat-config)
+    - [TPROXY for tcp](#tproxy-for-tcp)
   - [TCP timeout](#tcp-timeout)
   - [Experimental Configs](#experimental-configs)
 
@@ -37,6 +38,84 @@ Here're some new configs below:
  * **udp_recv_buf**: trojan plus application receiving buf, this buf will be used to receive data from system kernel, *the default size is 8192*. In most common cases, it's enough, but if you has a very special purposes and need to send a udp packet that size is over 8192, trojan will drop that udp packet, so you need set it greater.
 
 If you don't know what thay really are, **please don't configure them**, leave them as default, because if you set them a large value, system RAM will be consumed very quickly when a lot of UDP connectings come.
+
+#### TPROXY for tcp
+
+We know if you need a transparent proxy router,  you need to set iptables rules, there are two ways to implement, REDIRECT and TPROXY.
+
+I don't want to fully introduce their differents and write a detail document how configure them, there are lot of web resouces about that.
+
+Trojan plus default config supports REDIRECT tcp, following rules might be in you iptables rules:
+
+``` shell
+iptables -t nat -N TCP_PROXY
+
+# passby your server ip
+iptables -t nat -A TCP_PROXY -d $server_ip -j RETURN 
+
+# passby your local network
+iptables -t nat -A TCP_PROXY -d 192.168.0.0/16 -j RETURN 
+
+# change IP destion IP address to send to your client
+iptables -t nat -A TCP_PROXY -p tcp -j REDIRECT --to-port $nat_client_tcp_port 
+
+iptables -t nat -A PREROUTING -p tcp -j TCP_PROXY
+iptables -t nat -A OUTPUT -p tcp -j TCP_PROXY
+```
+
+it's quite simple rules for transparent proxy router in your local network, actually, if you need to proxy UDP, you have to use mangle table and TPROXY of iptables:
+
+``` shell
+# add a loop route table 
+ip route add local 0/0 dev lo table 100
+ip rule add fwmark 1 lookup 100
+
+
+iptables -t mangle -N UDP_PROXY
+
+# passby your server ip
+iptables -t mangle -A UDP_PROXY -d $server_ip -j RETURN
+
+# passby your local network
+iptables -t nat -A TCP_PROXY -d 192.168.0.0/16 -j RETURN 
+
+# mark the IP packet and the route table will pass this UDP to localhost's client's port without change IP desitination IP
+iptables -t mangle -A UDP_PROXY -p udp -j TPROXY --on-port $nat_client_udp_port --tproxy-mark 1
+
+# if you want to use TPROXY to process TCP message:
+if [ $tcp_use_tproxy = "1" ]; then
+    iptables -t mangle -A UDP_PROXY -p tcp -j TPROXY --on-port $nat_client_tcp_port --tproxy-mark 1
+fi
+
+iptables -t mangle -A PREROUTING -j UDP_PROXY
+
+# you might need more rules about OUTPUT 
+...
+
+```
+
+You may need to learn what meaning about these rules via Google.
+
+If you want to use TPROXY to proxy TCP message, please set trojan plus config:
+
+```json
+{
+    "run_type": "nat",
+    "local_addr": "0.0.0.0",
+    "local_port": 10620,
+    ...
+    "tcp": {
+        ...
+        "use_tproxy" : true
+    }
+    ...
+}
+```
+
+after you set the "use_tproxy" as true value, trojan plus knows the message from iptables is passed by TPROXY instead of REDIRECT, so it will use other ways to get information.
+
+If your iptables' rules doesn't match trojan plus config (use_tproxy true/false), trojan plus won't work.
+
 
 ### TCP timeout
 
