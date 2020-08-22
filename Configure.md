@@ -161,7 +161,7 @@ All trojan plus' features are in here:
 }
 ```
 
-Pipeline mode is long live connection mode, [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-Pipeline-mode) is detail document to explain why/how it works. Let me explain for you one by one.
+Pipeline mode is long live connection mode, [this wiki](https://github.com/Trojan-Plus-Group/trojan-plus/wiki/Why-we-need-Pipeline-mode) is detail document to explain why/how it works. Let me explain for you one by one. I'm sorry to tell you, all experimental configs are **NOT compatible** with original Trojan, you need update Trojan Plus both clients and servers.
 
 * **pipeline_num**: number of long live connections, if it's set into 0, the pipeline mode will be disabled. If you want to enable pipeline mode, you need set this config var greater than 0 **both in client-end and server-end**, but server won't decide pipeline connecting count, just a switch. The higher number will bring more stability of connections, but it will consume more unecessary system resource, the classic value we recommend is 10-50.
 
