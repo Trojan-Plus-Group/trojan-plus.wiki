@@ -46,6 +46,18 @@ scl enable devtoolset-8 bash
 
 This one of upgrade gcc ways, you can google another way to make sure your gcc version is higher than 7.0.
 
+### openssl 1.1.1g
+
+```shell
+curl -LO https://www.openssl.org/source/openssl-1.1.1g.tar.gz 
+tar xf openssl-1.1.1g.tar.gz 
+cd openssl-1.1.1g 
+./config --openssldir=/etc/ssl enable-ec_nistp_64_gcc_128 no-ssl2 no-ssl3 no-comp no-idea no-dtls no-dtls1 no-shared no-psk no-srp no-ec2m no-weak-ssl-ciphers 
+make install_sw 
+cd .. 
+rm -rf openssl-1.1.1g.tar.gz openssl-1.1.1g 
+```
+
 ### cmake 3 
 
 ```shell
@@ -58,17 +70,6 @@ cd ..
 rm -rf cmake-3.17.0.tar.gz cmake-3.17.0 
 ```
 
-### openssl 1.1.1g
-
-```shell
-curl -LO https://www.openssl.org/source/openssl-1.1.1g.tar.gz 
-tar xf openssl-1.1.1g.tar.gz 
-cd openssl-1.1.1g 
-./config --openssldir=/etc/ssl enable-ec_nistp_64_gcc_128 no-ssl2 no-ssl3 no-comp no-idea no-dtls no-dtls1 no-shared no-psk no-srp no-ec2m no-weak-ssl-ciphers 
-make install_sw 
-cd .. 
-rm -rf openssl-1.1.1g.tar.gz openssl-1.1.1g 
-```
 
 ### boost 1.73
 
