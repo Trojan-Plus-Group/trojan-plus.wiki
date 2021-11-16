@@ -127,7 +127,7 @@ make install
 
 ### openssl library for windows
 
-[Download](https://slproweb.com/download/Win64OpenSSL-1_1_1g.exe) and click it to install a path you can find and remember easily, can be in *D:\OpenSSL-Win64*
+[Download](https://slproweb.com/products/Win32OpenSSL.html) and click it to install a path you can find and remember easily, can be in *D:\OpenSSL-Win64*
 
 ### boost 1.73
 
