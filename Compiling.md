@@ -136,7 +136,7 @@ Then [download](https://www.boost.org/users/download/) boost 1.73 for windows an
 ```cmd
 cd <boost_dir>
 bootstrap.bat
-b2
+b2 --with-system --with-program_options variant=release link=static threading=multi runtime-link=shared
 ```
 
 ### cmake for windows
