@@ -19,7 +19,7 @@ Trojan Plus has been optimized from original Trojan, including better loging, av
 
 ## Integratding Android Compiling
 
-Original Trojan project hasn't given any guide to compile it into Android (or iOS) runtime library, but Trojan Plus did. In order to bring good enough running effective in mobile devices, Trojan Plus integrate some parts of [badvpn/tun2sock](https://github.com/Trojan-Plus-Group/badvpn)'s codes, it will transfer data all in user space instead of pass through kernel space, it needs a lot of works, why? All for the beleives: **effectives first**.
+Original Trojan project hasn't given any guide to compile it into Android (or iOS) runtime library, but Trojan Plus did. In order to bring good enough running effective in mobile devices, Trojan Plus integrate some parts of [badvpn/tun2sock](https://github.com/Trojan-Plus-Group/badvpn)'s codes, it will transfer data all in user space instead of pass through kernel space, it needs a lot of works, why? All for the motto: **effectives first**.
 
 If you want to know how to compile Trojan Plus into Android library, please check [make_android.sh](https://github.com/Trojan-Plus-Group/trojan-plus/blob/master/make_android.sh) script and [Trojan Plus Android Libs project](https://github.com/Trojan-Plus-Group/trojan-plus-android-libs).
 
