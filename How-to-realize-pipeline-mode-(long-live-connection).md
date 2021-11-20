@@ -1,6 +1,6 @@
 ## Abstract
-* Why the simple poxy way of trojan should have high latency?
-* How to resolve it? (Classes relationship after adding this new mode)
+* Why the simple poxy way of trojan is suppose to have high latency?
+* How to resolve it? (Classes after adding this new mode)
 * Q&A
 
 ## Why the simple poxy way of trojan should have high latency?
@@ -10,13 +10,13 @@ I use a image to explain why (Google draw image):
 
 I don't want to explain more, the flow is very clear, if you don't understand, please reivew TCP and TLS handshake protocal.
 
-## How to resolve it? (Classes relationship after adding this new mode)
+## How to resolve it? (Classes after adding this new mode)
 
-So the simplest idea is creating live pipelines for all connections to get rid of establishing TCP TLS handshake for every single query.
+So the simplest idea is creating a long live TCP connection(pipelines) for all connections to get rid of establishing TCP TLS handshake for every single query.
 
 ![Google Draw Image](https://docs.google.com/drawings/d/e/2PACX-1vSselypDP54RgSWT97WVKwQBtnoI3EMS5Ycpdm1uudTS7uOeJkdoo_77jzP13UOgJkCZUjDHvMr1WFG/pub?w=1439&h=912)
 
-The following image is classes desgin graph:
+The following image is classes design graph:
 
 ![](https://docs.google.com/drawings/d/e/2PACX-1vQsyP4zlcp5-S1EJVoyhHts1A-SWPpdB6kqUWku58uyxpcboCmFvH7PfxQFRmx5PnWdpgyl3WCspa_f/pub?w=1439&h=588)
 
@@ -42,9 +42,9 @@ A: Of course not, you can set it in trojan config:
 
 ***
 
-Q: How to distinguish different session? And diferent trojan client?
+Q: How to distinguish different session and trojan client?
 
-A: I create a session id (uint16_t), starts from 0, when it's greater than max of uint16_t, it will start from 0 again. Every query from client session would allocate a unique id, and the id is increased by itself. So here's a secret, if a number of connections your proxy trojan client keeps is greater than 64K at same time, trojan system would be crashed. You can review the constructor of Session.
+A: I create a session id (uint16_t), starts from 0, when it's greater than max of uint16_t, it will start from 0 again. Every query from client session would allocate a unique id, and the id is increased by itself. So here's a key, if a number of connections your proxy trojan client keeps is greater than 64K at same time, trojan system would be crashed. You can review the constructor of Session.
 
 ***
 
