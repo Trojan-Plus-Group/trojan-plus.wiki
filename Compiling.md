@@ -50,7 +50,7 @@ This one of upgrade gcc ways, you can google another way to make sure your gcc v
 
 ```shell
 curl -LO https://www.openssl.org/source/openssl-1.1.1g.tar.gz 
-tar xf openssl-1.1.1g.tar.gz 
+tar xvf openssl-1.1.1g.tar.gz 
 cd openssl-1.1.1g 
 ./config --openssldir=/etc/ssl enable-ec_nistp_64_gcc_128 no-ssl2 no-ssl3 no-comp no-idea no-dtls no-dtls1 no-shared no-psk no-srp no-ec2m no-weak-ssl-ciphers 
 make install_sw 
@@ -62,7 +62,7 @@ rm -rf openssl-1.1.1g.tar.gz openssl-1.1.1g
 
 ```shell
 curl -LO https://github.com/Kitware/CMake/releases/download/v3.17.0/cmake-3.17.0.tar.gz 
-tar xf cmake-3.17.0.tar.gz 
+tar xvf cmake-3.17.0.tar.gz 
 cd cmake-3.17.0 
 ./bootstrap -- 
 make -j$(nproc) install 
@@ -75,7 +75,7 @@ rm -rf cmake-3.17.0.tar.gz cmake-3.17.0
 
 ```shell
 curl -LO https://dl.bintray.com/boostorg/release/1.73.0/source/boost_1_73_0.tar.gz 
-tar xf boost_1_73_0.tar.gz 
+tar xvf boost_1_73_0.tar.gz 
 cd boost_1_73_0 
 ./bootstrap.sh 
 ./b2 -j$(nproc) --with-system --with-program_options variant=release link=static threading=multi runtime-link=shared install 
