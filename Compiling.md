@@ -74,7 +74,7 @@ rm -rf cmake-3.17.0.tar.gz cmake-3.17.0
 ### boost 1.73
 
 ```shell
-curl -LO https://dl.bintray.com/boostorg/release/1.73.0/source/boost_1_73_0.tar.gz 
+curl -LO https://boostorg.jfrog.io/artifactory/main/release/1.73.0/source/boost_1_73_0.tar.gz
 tar xvf boost_1_73_0.tar.gz 
 cd boost_1_73_0 
 ./bootstrap.sh 
