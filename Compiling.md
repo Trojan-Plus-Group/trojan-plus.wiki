@@ -1,26 +1,31 @@
 - [Linux](#linux)
   - [gcc 7.0+](#gcc-70)
-  - [cmake 3](#cmake-3)
-  - [openssl 1.1.1g](#openssl-111g)
-  - [boost 1.73](#boost-173)
-  - [mysqlclient (optional)](#mysqlclient-optional)
+  - [cmake 3.10.2+](#cmake-3102)
+  - [openssl 1.1.1g+](#openssl-111g)
+  - [boost 1.72.0+](#boost-1720)
   - [trojan plus](#trojan-plus)
 - [Windows](#windows)
-  - [Visual Studio 2019](#visual-studio-2019)
+  - [Visual Studio 2019+](#visual-studio-2019)
   - [openssl library for windows](#openssl-library-for-windows)
-  - [boost 1.73](#boost-173-1)
+  - [boost 1.72.0+](#boost-1720-1)
   - [cmake for windows](#cmake-for-windows)
   - [trojan plus](#trojan-plus-1)
 - [MacOS](#macos)
-  - [XCode latest version](#xcode-latest-version)
+  - [XCode 14+](#xcode-14)
   - [boost openssl cmake](#boost-openssl-cmake)
   - [trojan plus](#trojan-plus-2)
+- [Android](#android)
+  - [Android NDK](#android-ndk)
+  - [Pre-built libraries](#pre-built-libraries)
+  - [Build](#build)
+- [iOS](#ios)
+  - [Xcode 17.0+](#xcode-170)
+  - [Pre-built libraries](#pre-built-libraries-1)
+  - [Build](#build-1)
 - [Troubleshooting](#troubleshooting)
-  - [Don't enable mysql compiling if you don't really need.](#dont-enable-mysql-compiling-if-you-dont-really-need)
   - [Set explicit include/libraries paths for cmake](#set-explicit-includelibraries-paths-for-cmake)
     - [Openssl paths](#openssl-paths)
     - [Boost paths](#boost-paths)
-    - [libmysqlclient paths](#libmysqlclient-paths)
 
 ## Linux
 
@@ -46,56 +51,45 @@ scl enable devtoolset-8 bash
 
 This one of upgrade gcc ways, you can google another way to make sure your gcc version is higher than 7.0.
 
-### openssl 1.1.1g
+### openssl 1.1.1g+
+
+**Recommended: OpenSSL 3.0.15**
 
 ```shell
-curl -LO https://www.openssl.org/source/openssl-1.1.1g.tar.gz 
-tar xvf openssl-1.1.1g.tar.gz 
-cd openssl-1.1.1g 
-./config --openssldir=/etc/ssl enable-ec_nistp_64_gcc_128 no-ssl2 no-ssl3 no-comp no-idea no-dtls no-dtls1 no-shared no-psk no-srp no-ec2m no-weak-ssl-ciphers 
-make install_sw 
-cd .. 
-rm -rf openssl-1.1.1g.tar.gz openssl-1.1.1g 
+curl -LO https://www.openssl.org/source/openssl-3.0.15.tar.gz
+tar xvf openssl-3.0.15.tar.gz
+cd openssl-3.0.15
+./config --openssldir=/etc/ssl enable-ec_nistp_64_gcc_128 no-ssl2 no-ssl3 no-comp no-idea no-dtls no-dtls1 no-shared no-psk no-srp no-ec2m no-weak-ssl-ciphers
+make install_sw
+cd ..
+rm -rf openssl-3.0.15.tar.gz openssl-3.0.15
 ```
 
-### cmake 3 
+### cmake 3.10.2+
 
 ```shell
-curl -LO https://github.com/Kitware/CMake/releases/download/v3.17.0/cmake-3.17.0.tar.gz 
-tar xvf cmake-3.17.0.tar.gz 
-cd cmake-3.17.0 
-./bootstrap -- 
-make -j$(nproc) install 
-cd .. 
-rm -rf cmake-3.17.0.tar.gz cmake-3.17.0 
+curl -LO https://github.com/Kitware/CMake/releases/download/v3.28.0/cmake-3.28.0.tar.gz
+tar xvf cmake-3.28.0.tar.gz
+cd cmake-3.28.0
+./bootstrap --
+make -j$(nproc) install
+cd ..
+rm -rf cmake-3.28.0.tar.gz cmake-3.28.0
 ```
 
 
-### boost 1.73
+### boost 1.72.0+
+
+**Recommended: Boost 1.85.0+ for stable async_wait support**
 
 ```shell
-curl -LO https://boostorg.jfrog.io/artifactory/main/release/1.73.0/source/boost_1_73_0.tar.gz
-tar xvf boost_1_73_0.tar.gz 
-cd boost_1_73_0 
-./bootstrap.sh 
-./b2 -j$(nproc) --with-system --with-program_options variant=release link=static threading=multi runtime-link=shared install 
-cd .. 
-rm -rf boost_1_73_0.tar.gz boost_1_73_0 
-```
-
-### mysqlclient (optional)
-
-If you want to use original trojan's mysql recording feature, you need to compiling this mysqlclient dependency:
-
-```shell
-curl -LO https://downloads.mariadb.org/f/connector-c-3.1.7/mariadb-connector-c-3.1.7-src.tar.gz 
-tar xf mariadb-connector-c-3.1.7-src.tar.gz 
-cd mariadb-connector-c-3.1.7-src 
-echo "TARGET_LINK_LIBRARIES(libmariadb pthread)" >> libmariadb/CMakeLists.txt 
-cmake -DWITH_CURL=OFF -DWITH_DYNCOL=OFF -DWITH_MYSQLCOMPAT=ON -DWITH_UNIT_TESTS=OFF . 
-make -j$(nproc) install 
-cd .. 
-rm -rf mariadb-connector-c-3.1.7-src.tar.gz mariadb-connector-c-3.1.7-src
+curl -LO https://boostorg.jfrog.io/artifactory/main/release/1.85.0/source/boost_1_85_0.tar.gz
+tar xvf boost_1_85_0.tar.gz
+cd boost_1_85_0
+./bootstrap.sh
+./b2 -j$(nproc) --with-system --with-program_options variant=release link=static threading=multi runtime-link=shared install
+cd ..
+rm -rf boost_1_85_0.tar.gz boost_1_85_0
 ```
 
 ### trojan plus
@@ -109,11 +103,7 @@ cd trojan-plus
 mkdir build
 cd build
 
-# without mysql
-cmake -DENABLE_MYSQL=OFF -DFORCE_TCP_FASTOPEN=ON -DBoost_USE_STATIC_LIBS=ON ..
-
-# or with mysql
-# cmake -DMYSQL_INCLUDE_DIR=/usr/local/include/mariadb -DMYSQL_LIBRARY=/usr/local/lib/mariadb/libmysqlclient.a -DFORCE_TCP_FASTOPEN=ON -DBoost_USE_STATIC_LIBS=ON ..
+cmake -DFORCE_TCP_FASTOPEN=ON -DBoost_USE_STATIC_LIBS=ON ..
 
 make
 make install
@@ -129,9 +119,11 @@ make install
 
 [Download](https://slproweb.com/products/Win32OpenSSL.html) and click it to install a path you can find and remember easily, can be in *D:\OpenSSL-Win64*
 
-### boost 1.73
+### boost 1.72.0+
 
-Then [download](https://www.boost.org/users/download/) boost 1.73 for windows and decompress it, compile with following cmd:
+**Recommended: Boost 1.85.0+ for stable async_wait support**
+
+Then [download](https://www.boost.org/users/download/) boost 1.85.0+ for windows and decompress it, compile with following cmd:
 
 ```cmd
 cd <boost_dir>
@@ -152,7 +144,7 @@ cd trojan-plus
 md build
 cd build
 
-<cmake-dir>\bin\cmake -DBoost_INCLUDE_DIR="<boost_dir>" -DBoost_USE_STATIC_LIBS=ON -DOPENSSL_ROOT_DIR='<OpenSSL-Dir>' -DOPENSSL_USE_STATIC_LIBS=ON -DENABLE_MYSQL=OFF ..
+<cmake-dir>\bin\cmake -DBoost_INCLUDE_DIR="<boost_dir>" -DBoost_USE_STATIC_LIBS=ON -DOPENSSL_ROOT_DIR='<OpenSSL-Dir>' -DOPENSSL_USE_STATIC_LIBS=ON ..
 
 <cmake-dir>\bin\cmake --build . --config Release
 ```
@@ -162,44 +154,98 @@ The executable binary file should be in trojan-plus\build\Release.
 
 ## MacOS
 
-### XCode latest version
+### XCode 14+
 
-At first you should download the letest XCode from AppStore. 
+Download Xcode 14+ from the App Store. We recommend **macOS 10.13 (High Sierra)** or newer for full C++17 compatibility and modern security framework support.
 
 ### boost openssl cmake
-Then open terminal app and input following command to install boost and openssl dependence libraries :
+
+Open Terminal and install dependencies via Homebrew:
 
 ```shell
-brew install boost openssl@1.1 cmake
+brew install boost openssl cmake
 ```
 
 ### trojan plus
 
-And then git clone trojan plus and compile:
+Clone and compile trojan plus:
 
 ```shell
 git clone --recurse-submodules https://github.com/Trojan-Plus-Group/trojan-plus.git
 
 cd trojan-plus
-md build
+mkdir build
 cd build
 
-cmake -DBoost_USE_STATIC_LIBS=ON -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl@1.1/include -DOPENSSL_CRYPTO_LIBRARY=/usr/local/opt/openssl@1.1/lib/libcrypto.a -DOPENSSL_SSL_LIBRARY=/usr/local/opt/openssl@1.1/lib/libssl.a -DENABLE_MYSQL=OFF -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13 ..
+cmake -DBoost_USE_STATIC_LIBS=ON ..
 make
 strip -SXTx trojan
 ```
 
-If you want to compile with mysqlclient, please cmake:
-```shell
-cmake -DBoost_USE_STATIC_LIBS=ON -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl@1.1/include -DOPENSSL_CRYPTO_LIBRARY=/usr/local/opt/openssl@1.1/lib/libcrypto.a -DOPENSSL_SSL_LIBRARY=/usr/local/opt/openssl@1.1/lib/libssl.a -DENABLE_MYSQL=ON -DMYSQL_INCLUDE_DIR=/usr/local/include/mariadb -DMYSQL_LIBRARY=/usr/local/lib/mariadb/libmysqlclient.a -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13 ..
+**Note**: CMake will automatically find Boost and OpenSSL installed via Homebrew. If you need to specify paths explicitly, see the [Troubleshooting](#troubleshooting) section.
+
+## Android
+
+### Android NDK
+
+Download and install Android NDK r19+ (tested with r23b).
+
+### Pre-built libraries
+
+Ensure you have the `trojan-plus-android-libs` directory with pre-built OpenSSL and Boost libraries for Android.
+
+### Build
+
+Build the Android shared library (.so):
+
+```bash
+./build_android_so.sh /path/to/android-ndk
 ```
+
+This will build for multiple architectures (armeabi-v7a, arm64-v8a, x86, x86_64) and output to `android_lib/<arch>/libtrojan.so`.
+
+Options:
+- Add `-r` for clean build: `./build_android_so.sh /path/to/android-ndk -r`
+
+## iOS
+
+### Xcode 17.0+
+
+Download Xcode 17.0+ from the App Store.
+
+### Pre-built libraries
+
+Initialize and build the iOS libraries submodule:
+
+```bash
+git submodule update --init --recursive
+cd trojan-plus-ios-libs
+./make_openssl.sh
+./make_boost.sh
+cd ..
+```
+
+This will build OpenSSL 3.0.15 and Boost 1.85.0 for iOS.
+
+### Build
+
+Build the iOS static library (.a) and XCFramework:
+
+```bash
+./make_ios.sh /Applications/Xcode.app -r
+```
+
+This will build for all iOS architectures (iphoneos arm64, iphonesimulator arm64/x86_64) and create an XCFramework at `ios_lib/trojan.xcframework`.
+
+Options:
+- Add `-r` for clean build
+
+**Note**: The iOS build creates a static library suitable for integration into iOS applications (e.g., MAUI apps).
 
 ## Troubleshooting
 
-### Don't enable mysql compiling if you don't really need.
-You can use -DENABLE_MYSQL=OFF to disable compile with mysqlclient, if want to add please set include/libs dir for cmake.
-
 ### Set explicit include/libraries paths for cmake
+
 If you meet some link error such as:
 
 ```shell
@@ -212,7 +258,7 @@ These **"ld returned 1 exit status error"** tell you some symbols cannot be foun
 
 Above error information said, some SSL symbols cannot be found, so you need to add a path for openssl.
 
-Inlucde dir path means directories contains a lot of *.h files, libraries path means a directories contains some *.a, *.so files, these folders can be found when you compile and install openssl/boost/libmysqlclient.
+Include dir path means directories contains a lot of *.h files, libraries path means a directories contains some *.a, *.so files, these folders can be found when you compile and install openssl/boost.
 
 #### Openssl paths
 
@@ -230,34 +276,26 @@ Inlucde dir path means directories contains a lot of *.h files, libraries path m
 * MacOS:
 
   ```shell
-  -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl@1.1/include 
-  -DOPENSSL_CRYPTO_LIBRARY=/usr/local/opt/openssl@1.1/lib/libcrypto.a 
-  -DOPENSSL_SSL_LIBRARY=/usr/local/opt/openssl@1.1/lib/libssl.a
+  # For OpenSSL 3.x (recommended)
+  -DOPENSSL_ROOT_DIR=/usr/local/opt/openssl@3
+
+  # Or specify libraries explicitly
+  -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl@3/include
+  -DOPENSSL_CRYPTO_LIBRARY=/usr/local/opt/openssl@3/lib/libcrypto.a
+  -DOPENSSL_SSL_LIBRARY=/usr/local/opt/openssl@3/lib/libssl.a
   ```
 
 #### Boost paths
 
-* Windows: 
-  ```
-  -DBoost_INCLUDE_DIR="E:/boost_1_73_0"
-  ```
-
-* Linux/MacOS:
-  ```shell
-  -DBoost_INCLUDE_DIR=/usr/local/include/ 
-  -DBoost_LIBRARIES=/usr/local/include/boost/lib
-  ```
-
-#### libmysqlclient paths
+**Note**: Boost 1.72.0+ is required, 1.85.0+ is recommended for stable async_wait support.
 
 * Windows:
   ```
-  <Cannot be supported>
+  -DBoost_INCLUDE_DIR="E:/boost_1_85_0"
   ```
 
 * Linux/MacOS:
   ```shell
-  -DMYSQL_INCLUDE_DIR=/usr/local/include/mariadb 
-  -DMYSQL_LIBRARY=/usr/local/lib/mariadb/libmysqlclient.a
+  -DBoost_INCLUDE_DIR=/usr/local/include/
+  -DBoost_LIBRARIES=/usr/local/lib
   ```
-
