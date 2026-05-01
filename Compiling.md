@@ -1,18 +1,16 @@
 - [Linux](#linux)
   - [gcc 7.0+](#gcc-70)
   - [cmake 3.10.2+](#cmake-3102)
-  - [openssl 1.1.1g+](#openssl-111g)
   - [boost 1.72.0+](#boost-1720)
   - [trojan plus](#trojan-plus)
 - [Windows](#windows)
   - [Visual Studio 2019+](#visual-studio-2019)
-  - [openssl library for windows](#openssl-library-for-windows)
   - [boost 1.72.0+](#boost-1720-1)
   - [cmake for windows](#cmake-for-windows)
   - [trojan plus](#trojan-plus-1)
 - [MacOS](#macos)
   - [XCode 14+](#xcode-14)
-  - [boost openssl cmake](#boost-openssl-cmake)
+  - [boost cmake](#boost-cmake)
   - [trojan plus](#trojan-plus-2)
 - [Android](#android)
   - [Android NDK](#android-ndk)
@@ -24,7 +22,6 @@
   - [Build](#build-1)
 - [Troubleshooting](#troubleshooting)
   - [Set explicit include/libraries paths for cmake](#set-explicit-includelibraries-paths-for-cmake)
-    - [Openssl paths](#openssl-paths)
     - [Boost paths](#boost-paths)
 
 ## Linux
@@ -50,20 +47,6 @@ scl enable devtoolset-8 bash
 ```
 
 This one of upgrade gcc ways, you can google another way to make sure your gcc version is higher than 7.0.
-
-### openssl 1.1.1g+
-
-**Recommended: OpenSSL 3.0.15**
-
-```shell
-curl -LO https://www.openssl.org/source/openssl-3.0.15.tar.gz
-tar xvf openssl-3.0.15.tar.gz
-cd openssl-3.0.15
-./config --openssldir=/etc/ssl enable-ec_nistp_64_gcc_128 no-ssl2 no-ssl3 no-comp no-idea no-dtls no-dtls1 no-shared no-psk no-srp no-ec2m no-weak-ssl-ciphers
-make install_sw
-cd ..
-rm -rf openssl-3.0.15.tar.gz openssl-3.0.15
-```
 
 ### cmake 3.10.2+
 
@@ -94,7 +77,7 @@ rm -rf boost_1_85_0.tar.gz boost_1_85_0
 
 ### trojan plus
 
-Now, you can git clone trojan plus project and compile it:
+wolfSSL is bundled as a git submodule and built from source automatically — no separate SSL library installation is needed.
 
 ```shell
 git clone --recurse-submodules https://github.com/Trojan-Plus-Group/trojan-plus.git
@@ -115,10 +98,6 @@ make install
 
 [Download](https://visualstudio.microsoft.com/zh-hans/vs/community/) Visual Studio 2019 Community version and install for C/C++ developer (all C/C++ components)
 
-### openssl library for windows
-
-[Download](https://slproweb.com/products/Win32OpenSSL.html) and click it to install a path you can find and remember easily, can be in *D:\OpenSSL-Win64*
-
 ### boost 1.72.0+
 
 **Recommended: Boost 1.85.0+ for stable async_wait support**
@@ -137,6 +116,8 @@ b2 --with-system --with-program_options variant=release link=static threading=mu
 
 ### trojan plus
 
+wolfSSL is bundled as a git submodule and built from source automatically — no separate SSL library installation is needed.
+
 ```cmd
 git clone --recurse-submodules https://github.com/Trojan-Plus-Group/trojan-plus.git
 
@@ -144,7 +125,7 @@ cd trojan-plus
 md build
 cd build
 
-<cmake-dir>\bin\cmake -DBoost_INCLUDE_DIR="<boost_dir>" -DBoost_USE_STATIC_LIBS=ON -DOPENSSL_ROOT_DIR='<OpenSSL-Dir>' -DOPENSSL_USE_STATIC_LIBS=ON ..
+<cmake-dir>\bin\cmake -DBoost_INCLUDE_DIR="<boost_dir>" -DBoost_USE_STATIC_LIBS=ON ..
 
 <cmake-dir>\bin\cmake --build . --config Release
 ```
@@ -156,19 +137,19 @@ The executable binary file should be in trojan-plus\build\Release.
 
 ### XCode 14+
 
-Download Xcode 14+ from the App Store. We recommend **macOS 10.13 (High Sierra)** or newer for full C++17 compatibility and modern security framework support.
+Download Xcode 14+ from the App Store. We recommend **macOS 10.14 (Mojave)** or newer.
 
-### boost openssl cmake
+### boost cmake
 
 Open Terminal and install dependencies via Homebrew:
 
 ```shell
-brew install boost openssl cmake
+brew install boost cmake
 ```
 
 ### trojan plus
 
-Clone and compile trojan plus:
+wolfSSL is bundled as a git submodule and built from source automatically — no separate SSL library installation is needed.
 
 ```shell
 git clone --recurse-submodules https://github.com/Trojan-Plus-Group/trojan-plus.git
@@ -177,12 +158,10 @@ cd trojan-plus
 mkdir build
 cd build
 
-cmake -DBoost_USE_STATIC_LIBS=ON ..
+cmake -DBoost_USE_STATIC_LIBS=ON -DCMAKE_OSX_DEPLOYMENT_TARGET=10.14 ..
 make
 strip -SXTx trojan
 ```
-
-**Note**: CMake will automatically find Boost and OpenSSL installed via Homebrew. If you need to specify paths explicitly, see the [Troubleshooting](#troubleshooting) section.
 
 ## Android
 
@@ -192,7 +171,7 @@ Download and install Android NDK r19+ (tested with r23b).
 
 ### Pre-built libraries
 
-Ensure you have the `trojan-plus-android-libs` directory with pre-built OpenSSL and Boost libraries for Android.
+Ensure you have the `trojan-plus-android-libs` directory with pre-built Boost libraries for Android.
 
 ### Build
 
@@ -220,12 +199,11 @@ Initialize and build the iOS libraries submodule:
 ```bash
 git submodule update --init --recursive
 cd trojan-plus-ios-libs
-./make_openssl.sh
 ./make_boost.sh
 cd ..
 ```
 
-This will build OpenSSL 3.0.15 and Boost 1.85.0 for iOS.
+This will build Boost 1.85.0 for iOS.
 
 ### Build
 
@@ -249,41 +227,11 @@ Options:
 If you meet some link error such as:
 
 ```shell
-CMakeFiles/trojan.dir/src/core/config.cpp.o: In function Config::prepare_ssl_context(boost::a sio::ssl::context&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<ch ar> >&)': config.cpp:(.text+0xb97): undefined reference to SSL_CTX_set_keylog_callback'
-config.cpp:(.text+0xc4b): undefined reference to `SSL_CTX_set_ciphersuites'
+CMakeFiles/trojan.dir/src/core/config.cpp.o: In function `Config::prepare_ssl_context(...)':
 collect2: error: ld returned 1 exit status
 ```
 
 These **"ld returned 1 exit status error"** tell you some symbols cannot be found (undefined reference), please set a explicit path for it. These paths might not be same in each different system.
-
-Above error information said, some SSL symbols cannot be found, so you need to add a path for openssl.
-
-Include dir path means directories contains a lot of *.h files, libraries path means a directories contains some *.a, *.so files, these folders can be found when you compile and install openssl/boost.
-
-#### Openssl paths
-
-* Windows:
-  ```
-  -DOPENSSL_ROOT_DIR='D:/OpenSSL-Win64'
-  ```
-
-* Linux:
-  ```shell
-  -DOPENSSL_ROOT_DIR=/usr/local/include/openssl 
-  -DOPENSSL_LIBRARIES=/usr/local/include/openssl/lib
-  ```
-
-* MacOS:
-
-  ```shell
-  # For OpenSSL 3.x (recommended)
-  -DOPENSSL_ROOT_DIR=/usr/local/opt/openssl@3
-
-  # Or specify libraries explicitly
-  -DOPENSSL_INCLUDE_DIR=/usr/local/opt/openssl@3/include
-  -DOPENSSL_CRYPTO_LIBRARY=/usr/local/opt/openssl@3/lib/libcrypto.a
-  -DOPENSSL_SSL_LIBRARY=/usr/local/opt/openssl@3/lib/libssl.a
-  ```
 
 #### Boost paths
 
