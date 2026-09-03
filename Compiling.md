@@ -66,7 +66,7 @@ rm -rf cmake-3.28.0.tar.gz cmake-3.28.0
 **Recommended: Boost 1.85.0+ for stable async_wait support**
 
 ```shell
-curl -LO https://boostorg.jfrog.io/artifactory/main/release/1.85.0/source/boost_1_85_0.tar.gz
+curl -LO https://archives.boost.io/release/1.85.0/source/boost_1_85_0.tar.gz
 tar xvf boost_1_85_0.tar.gz
 cd boost_1_85_0
 ./bootstrap.sh
