@@ -1,11 +1,11 @@
 - [Linux](#linux)
   - [gcc 7.0+](#gcc-70)
-  - [cmake 3.10.2+](#cmake-3102)
-  - [boost 1.72.0+](#boost-1720)
+  - [cmake 3.20+](#cmake-320)
+  - [boost 1.77.0+](#boost-1770)
   - [trojan plus](#trojan-plus)
 - [Windows](#windows)
   - [Visual Studio 2019+](#visual-studio-2019)
-  - [boost 1.72.0+](#boost-1720-1)
+  - [boost 1.77.0+](#boost-1770-1)
   - [cmake for windows](#cmake-for-windows)
   - [trojan plus](#trojan-plus-1)
 - [MacOS](#macos)
@@ -48,7 +48,7 @@ scl enable devtoolset-8 bash
 
 This one of upgrade gcc ways, you can google another way to make sure your gcc version is higher than 7.0.
 
-### cmake 3.10.2+
+### cmake 3.20+
 
 ```shell
 curl -LO https://github.com/Kitware/CMake/releases/download/v3.28.0/cmake-3.28.0.tar.gz
@@ -61,7 +61,7 @@ rm -rf cmake-3.28.0.tar.gz cmake-3.28.0
 ```
 
 
-### boost 1.72.0+
+### boost 1.77.0+
 
 **Recommended: Boost 1.85.0+ for stable async_wait support**
 
@@ -98,7 +98,7 @@ make install
 
 [Download](https://visualstudio.microsoft.com/zh-hans/vs/community/) Visual Studio 2019 Community version and install for C/C++ developer (all C/C++ components)
 
-### boost 1.72.0+
+### boost 1.77.0+
 
 **Recommended: Boost 1.85.0+ for stable async_wait support**
 
@@ -112,7 +112,7 @@ b2 --with-system --with-program_options variant=release link=static threading=mu
 
 ### cmake for windows
 
-[Download](https://cmake.org/download/) cmake 3+ for windows, you can choose standardalone version to avoid install. Please remember the install/decompress directory, can be in *D:\cmake-3.17.2-win64-x64*.
+[Download](https://cmake.org/download/) cmake 3.20+ for windows, you can choose standardalone version to avoid install. Please remember the install/decompress directory, can be in *D:\cmake-3.28.0-windows-x86_64*.
 
 ### trojan plus
 
@@ -235,7 +235,7 @@ These **"ld returned 1 exit status error"** tell you some symbols cannot be foun
 
 #### Boost paths
 
-**Note**: Boost 1.72.0+ is required, 1.85.0+ is recommended for stable async_wait support.
+**Note**: Boost 1.77.0+ is required, 1.85.0+ is recommended for stable async_wait support.
 
 * Windows:
   ```
